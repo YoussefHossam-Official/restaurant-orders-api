@@ -1,0 +1,12 @@
+import express from 'express';
+import dotenv from 'dotenv';
+import mongoose from 'mongoose';
+import menuRoutes from './routes/menu.js';
+import orderRoutes from './routes/orders.js';
+dotenv.config();
+const app = express();
+app.use(express.json());
+mongoose.connect(process.env.MONGO_URI).then(()=>console.log('DB connected'));
+app.use('/api/menu', menuRoutes);
+app.use('/api/orders', orderRoutes);
+app.listen(process.env.PORT||5023, ()=>console.log('Restaurant API running'));
